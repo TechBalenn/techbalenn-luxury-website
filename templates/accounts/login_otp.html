@@ -1,0 +1,21 @@
+{% extends 'base/acct.html' %}
+{% block form %}
+<form method="post">
+    {% csrf_token %}				
+    <img src="/static/assets/avatar.svg">
+    <h2 class="title">Welcome Back</h2>
+    <h5 class="home"><a href="{% url "index" %}">Go to Home</a></h5>
+       <div class="input-div one">
+          <div class="i">
+                  <i class="fas fa-mobile"></i>
+          </div>
+          <div class="div">
+                  <input type="text" class="input" name='otp' placeholder='Otp' required autocomplete="off">
+          </div>
+       </div>         
+    <span class="new">New Customer? <a href="{% url 'register' %}">Register Here</a></span>
+    <div class="term">By continuing, you accept our <a href="#">Terms & conditions.</a></div>
+    <input type="submit" class="btn" value="Login">
+</form>
+<script type="text/javascript" src="/static/js/main.js"></script>
+{% endblock %}

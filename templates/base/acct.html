@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+	<meta name="keywords" content="e-commerce, online store, products, t-shirt store, shopping">
+    <meta name="author" content="Nikammo Crafting">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Hey Buddy | Welcome to Nikammo</title>
+    <link rel='icon' href='/static/assets/favicon.ico' type='image/x-icon'>
+	<link rel="stylesheet" type="text/css" href="{% static 'css/acct.css' %}">
+	<link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.css' %}"> 
+	<link href="https://fonts.googleapis.com/css?family=Poppins:600&display=swap" rel="stylesheet">
+	<script src="https://kit.fontawesome.com/a81368914c.js"></script>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css"/>
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css"/>  
+</head>
+<body>
+	<div class="header">
+		<div class="branding"><a><img src="{% static 'assets/A2B.png' %}" alt="" width="130"></a></div>
+	</div>
+	<img class="wave" src="{% static 'assets/wave.png' %}">
+	<div class="container">
+		<div class="img">
+			<img src="{% static 'assets/bg.png' %}">
+		</div>
+		<div class="login-content">
+			{% block form %}{% endblock form %}
+			{% comment %} {% if message %}
+            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+				{{message}}
+				<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+			</div>
+            {% endif %} {% endcomment %}
+        </div>
+    </div>
+    <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script> 
+
+	<script>
+		alertify.set('notifier','position', 'top-right');
+        {% for msg in messages %}
+            alertify.success('{{msg}}');
+        {% endfor %}
+	</script>
+</body>
+</html>

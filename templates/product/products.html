@@ -1,0 +1,466 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="e-commerce, online store, products, t-shirt store, shopping">
+    <meta name="author" content="Nikammo Crafting">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Experience excellence with our handpicked collection of premium Tshirt. Shop confidently, knowing you're getting the highest quality items from Nikammo.">
+    <title>[{{product.product_name}}]| By from Nikammo Fashion Store</title>
+    <link rel='icon' href='/static/assets/favicon.ico' type='image/x-icon'>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />  
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css"/>
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css"/>    
+</head>
+<body>
+    <div id="page" class="page-single">
+        {% include 'base/header.html' %}
+        <main>
+            <div class="section">
+                <div class="container">
+                    <div class="wrap">
+                        <div class="product dotgrid">
+                            <div class="wrapper">
+                                <div class="image">
+                                    <div class="outer-main">
+                                        <div class="main-imgage swiper">
+                                            <div class="wrap swiper-wrapper">
+                                                {% for image in product.product_images.all %}
+                                                    <div class="item swiper-slide"><img src="/media/{{image.image}}" alt=""></div>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                        <div class="custom-pagination">
+                                            <div class="swiper-pagination"></div>
+                                        </div>
+                                    </div>
+                                    <div class="outer-thumb ob-cover">
+                                        <div class="thumbnail-image swiper">
+                                            <div class="wrap swiper-wrapper">
+                                                {% for image in product.product_images.all %}
+                                                    <div class="item swiper-slide ">
+                                                        <div class="thumb-wrap"><img src="/media/{{image.image}}" alt=""></div>
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="summary">
+                                    <div class="entry product_data">
+                                        <h1 class="title" id="prod_title">{{product.product_name}}</h1>
+                                        <div class="product-group">
+                                            <div class="product-price">
+                                                <span class="current">₹
+                                                    {% if updated_price %}
+                                                    {{updated_price}}
+                                                    {% else %}
+                                                    {{product.price}}
+                                                    {% endif %}
+                                                    </span>  
+                                                <div class="wrap">
+                                                    <span class="before">₹{{product.before_discounted_price}}.00</span>
+                                                    <span class="discount">-{{product.discount}}%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="product-rating">
+                                                <span>
+                                                    <i class="ri-star-fill" style="color: #FDCC0D;"></i>
+                                                    <span>{{avg_review.rating}}</span>
+                                                </span>
+                                                <a>{{review.count}} Reviews</a>
+                                            </div>
+                                        </div>
+                                        {% if product.color_variant.count %}
+                                            <div class="product-color">
+                                                <span>Available Colors:</span>
+                                                <div class="wrap"> 
+                                                    {% for color in product.color_variant.all %} 
+                                                    <a class="color" style="background-color: {{color.color_code}};" href="{% url 'get_products' color.product_slug %}"> </a> 
+                                                    {% endfor %}
+                                                </div>                                    
+                                            </div> 
+                                        {% endif %} 
+
+                                        {% if product.size_variant.count %}
+                                            <div class="product-size">
+                                                <span>Available Sizes: <b>{{selected_size}}</b> </span>
+                                                <div class="wrap">
+                                                    {% for size in product.size_variant.all %}
+                                                        <label class="custom-control custom-radio">
+                                                            <input type="radio" onchange="get_correct_price('{{size.size_name}}')" name="select_size" {% if selected_size == size.size_name %} checked {% endif %} class="custom-control-input">
+                                                            {% if selected_size == size.size_name %} <input type="hidden" value="{{size.uid}}" id="prod_size"> {% endif %}
+                                                            <div class="custom-control-label">{{size.sign}}</div>
+                                                        </label>
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+                                        {% endif %} 
+                                        <div class="product-stock">
+                                            <div class="wrap">
+                                                {% if product.quantity %}
+                                                <strong>{{product.quantity}}</strong>
+                                                <span class="grey-color">in Stock</span>
+                                                <i class="ri-checkbox-circle-line"></i>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        <div class="product-action">
+                                            {% csrf_token %}
+                                            <input type="hidden" value="{{product.uid}}" id="prod_id">
+                                            <input type="hidden" value="{{updated_price}}" id="prod_price">
+                                            <div class="qty">
+                                                <button class="decrease">-</button>
+                                                <input type="text" value="1" class="qty-input" name="quantity" id="productQty">
+                                                <button class="increase">+</button>
+                                            </div>
+                                            {% if product.active_status %}
+                                            <form class="addcart button" method="POST" action="/add-to-bag/">
+                                                {% csrf_token %}
+                                                <input type="hidden" value="{{product.uid}}" name="prod_id">
+                                                <input type="hidden" value="{{updated_price}}" name="prod_price">
+                                                <input type="hidden" value="{{selected_size}}" name="prod_size">
+                                                <input type="hidden" value="1" class="qty-input" name="quantity">
+                                                <button type='submit' class="primary-btn"><span>Add to cart</span></button> 
+                                            </form>  
+                                            {% else %}
+                                            <form class="addcart button" method="GET" action="/preebook/">
+                                                <input type="hidden" value="{{product.uid}}" name="prod_id">
+                                                <button type='submit' class="primary-btn"><span>Pre-book now</span></button>   
+                                            </form>  
+                                            {% endif %} 
+                                        </div>
+                                        <div class="product-control list-inline">
+                                            <ul>
+                                                <li><a href="/addtowishlist/?product_id={{product.uid}}"><i class="ri-heart-line"></i><span>Add to Wishlist</span></a></li>
+                                                <li><a trigger-button data-target="data-share"><i class="ri-share-forward-line"></i><span>Share</span></a></li>
+                                                {% if request.user.is_authenticated %}
+                                                <li><a trigger-button data-target="data-question"><i class="ri-question-line"></i><span>Ask Question</span></a></li>
+                                                {% endif %}
+                                            </ul>
+                                        </div>
+                                        <div class="shipping">
+                                            <ul>
+                                                <li>
+                                                    <i class="ri-gift-line"></i>
+                                                    <span>Free shipping & return.</span>
+                                                    <span class="grey-color">On order over ₹300</span>
+                                                </li>
+
+                                                <li>
+                                                    <i class="ri-truck-line"></i>
+                                                    <span>Estimate Delivery..</span>
+                                                    <span class="grey-color"> 3-4 Days.</span>
+                                                </li>
+                                            </ul>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product detail">
+                            <div class="wrapper tabbed">
+                                <nav class="list-inline scrollto">
+                                    <ul class="wrapper">
+                                        <li class="active"><a class="tabbed-trigger" data-id="product-description"><span>Product Detail</span></a></li>
+                                        <li><a class="tabbed-trigger" data-id="product-question"><span>Question</span></a></li>
+                                        <li><a class="tabbed-trigger" data-id="product-review" ><span>Reviews</span><span class="item-floating">{{review.count}}</span></a></li>
+                                    </ul>
+                                </nav>
+                                <div id="product-description" class="product-about description active">
+                                    <div class="text-block">
+                                        <h3>{{product.product_name}}</h3>
+                                        <div class="grey-color">
+                                            <p>{{product.product_description}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="dotgrid">
+                                        <div class="wrapper">
+                                            <div class="list-block">
+                                                <h4>What is This?</h4>
+                                                <ul class="grey-color">
+                                                    <li>Wrap Closure</li>
+                                                    <li>Hand Wash Only</li>
+                                                    <li>Simple Yet flaterring Dress</li>
+                                                </ul>
+                                            </div>
+                                            <div class="list-block">
+                                                <h4>What makes our product Unique?</h4>
+                                                <p class="grey-color">Always bring you to new fashion style and pretty design. We dedicated our effort design beautiful clothing in top quality.</p>
+                                            </div>
+                                            <div class="list-block">
+                                                <h4>Washing Instructions.</h4>
+                                                <p class="grey-color">Machine wash or Gentle hand wash with cold Water. Don't put in Direct Sunlight. Don't Bleech.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="product-question" class="product-about review">
+                                    <div class="wrapper">
+                                        <h3>Question About Product</h3>
+                                        <div class="head-review">
+                                            <div class="sum-rating">                                                
+                                                <strong>&#63</strong>
+                                                <span>{{question.count}} Questions & Answers</span>
+                                            </div>
+                                        </div>
+                                        <div class="body-review">
+                                            {% if question %}
+                                            {% for questions in question %}
+                                            <div class="profile">
+                                                <div class="thumb-name">
+                                                    <div class="image">
+                                                        <img src="{% static 'assets/Avater Male.jpeg' %}" alt="Avatar">
+                                                    </div>
+                                                    <div class="grouping">
+                                                        <div class="name">{{questions.user.first_name}}</div>
+                                                        <div class="rating">
+                                                            <strong>{{questions.question}}</strong>
+                                                        </div>
+                                                        <div class="date grey-color">On {{questions.created_at}}</div>
+                                                    </div>                                                   
+                                                </div>
+                                                <div class="comment">
+                                                    <strong>Answer :-</strong>
+                                                    <p class="grey-color">{% if questions.answer %}{{questions.answer}} {% else %}Sorry. No answer from seller side | <span style="color: blue;">@nikammo.com</span>{% endif %}</p>
+                                                </div>
+                                            </div>
+                                            {% endfor %}
+                                            {% else %}
+                                            No question and answers
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="product-review" class="product-about review">
+                                    <div class="wrapper">
+                                        <h3>Rating & Review</h3>
+                                        <div class="head-review">
+                                            <div class="sum-rating">
+                                                <strong>{{avg_review.rating}}</strong>
+                                                <span>{{review.count}} Reviews</span>
+                                            </div>
+                                            {% if request.user.is_authenticated %}
+                                            <div class="button">
+                                                <a class="primary-btn" trigger-button data-target="data-review">Write a review</a>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="body-review">
+                                            {% if review %}
+                                            {% for reviews in review %}
+                                            <div class="profile">
+                                                <div class="thumb-name">
+                                                    <div class="image">
+                                                        <img src="{% static 'assets/Avater Male.jpeg' %}" alt="Avatar">
+                                                    </div>
+                                                    <div class="grouping">
+                                                        <div class="name">{{reviews.user.first_name}} | verified user</div>
+                                                        <div class="rating">
+                                                            {% if reviews.rating == 1 or reviews.rating == 0 %}
+                                                            <i class="ri-star-fill" style="color: #FDCC0D;"></i>   
+                                                            <i class="ri-star-fill"></i>   
+                                                            <i class="ri-star-fill"></i> 
+                                                            <i class="ri-star-fill"></i> 
+                                                            <i class="ri-star-fill"></i> 
+                                                            {% endif %}    
+                                                            {% if reviews.rating == 2 %}
+                                                            <i class="ri-star-fill" style="color: #FDCC0D;"></i>   
+                                                            <i class="ri-star-fill" style="color: #FDCC0D;"></i>   
+                                                            <i class="ri-star-fill"></i> 
+                                                            <i class="ri-star-fill"></i> 
+                                                            <i class="ri-star-fill"></i> 
+                                                            {% endif %}   
+                                                            {% if reviews.rating == 3 %}
+                                                            <i class="ri-star-fill" style="color: #FDCC0D;"></i>   
+                                                            <i class="ri-star-fill" style="color: #FDCC0D;"></i>   
+                                                            <i class="ri-star-fill" style="color: #FDCC0D;"></i> 
+                                                            <i class="ri-star-fill"></i> 
+                                                            <i class="ri-star-fill"></i> 
+                                                            {% endif %} 
+                                                            {% if reviews.rating == 4 %}
+                                                            <i class="ri-star-fill" style="color: #FDCC0D;"></i>   
+                                                            <i class="ri-star-fill" style="color: #FDCC0D;"></i>   
+                                                            <i class="ri-star-fill" style="color: #FDCC0D;"></i> 
+                                                            <i class="ri-star-fill" style="color: #FDCC0D;"></i> 
+                                                            <i class="ri-star-fill"></i> 
+                                                            {% endif %} 
+                                                            {% if reviews.rating == 5 %}
+                                                            <i class="ri-star-fill" style="color: #FDCC0D;"></i>   
+                                                            <i class="ri-star-fill" style="color: #FDCC0D;"></i>   
+                                                            <i class="ri-star-fill" style="color: #FDCC0D;"></i> 
+                                                            <i class="ri-star-fill" style="color: #FDCC0D;"></i> 
+                                                            <i class="ri-star-fill" style="color: #FDCC0D;"></i> 
+                                                            {% endif %}                                                    
+                                                        </div>
+                                                        <div class="date grey-color">{{reviews.created_at}}</div>
+                                                    </div>                                                   
+                                                </div>
+                                                <div class="comment">
+                                                    <strong>{{reviews.title}}</strong>
+                                                    <p class="grey-color">{{reviews.review_text}}</p>
+                                                </div>
+                                            </div>
+                                            {% endfor %}
+                                            {% else %}
+                                            No review in this Product
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="product-shipping" class="product-about shipping">
+                                    <div class="grey-color">
+                                        <p>Shipping Cost is based on Size. Just Apply coupon and get Heavy Discount on prices </p>
+                                        <p>Happy Shopping.</p>
+                                    </div>
+                                </div>
+                            </div>                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+        </main>
+        {% include 'base/footer.html' %}
+    </div>
+    <div class="overlay" data-overlay></div>
+
+    <!-- Mobile Menu Start -->
+    {% include 'base/sidemenu.html' %}
+    <!-- Mobile Menu End --> 
+
+    <div id="data-share" class="data-popup d-share">
+        <div class="wrap">
+            <div class="data-content">
+                <a class="close-trigger" close-button><i class="ri-close-line"></i></a>
+                <div class="form">
+                    <label for="">Copy link</label>
+                    <input type="text" disabled value="nikammo.com/product/{{product.slug}}/">
+                    <span><i class="ri-file-copy-line"></i></span>
+                </div>
+                <div class="media-share list-inline">
+                    <label>Share</label>
+                    <ul>
+                        <li><a href=""><i class="ri-facebook-line"></i></a></li>
+                        <li><a href=""><i class="ri-instagram-line"></i></a></li>
+                        <li><a href=""><i class="ri-twitter-line"></i></a></li>
+                        <li><a href=""><i class="ri-youtube-line"></i></a></li>
+                        <li><a href=""><i class="ri-whatsapp-line"></i></a></li>                    
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <div id="data-question" class="data-popup d-question">
+        <div class="wrap">
+            <div class="data-content">
+                <a class="close-trigger" close-button><i class="ri-close-line"></i></a>
+                <h3>The Question</h3>
+                <form method="GET" action="/question/">
+                    <input type="hidden" value="{{product.uid}}" name="product_id" id="product_id">
+                    <div><input type="text" placeholder="Name" value="{{request.user.first_name}} {{request.user.last_name}}" readonly autocomplete="off"></div>
+                    <div><input type="text" placeholder="Email" name="email" autocomplete="off"></div>
+                    <div> <textarea placeholder="Your Question is..." cols="30" rows="5" name="comment" autocomplete="off"></textarea></div>
+                    <div class="button">
+                        <button class="secondary-btn" id="ques_ans">submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div> 
+
+    <div id="data-review" class="data-popup d-review">
+        <div class="wrap">
+            <div class="data-content">
+                <a class="close-trigger" close-button><i class="ri-close-line"></i></a>
+                <h3>Write a Review</h3>
+                <form method="GET" action="/review/">
+                    <div class="dotgrid">
+                        <div class="wrapper">
+                            <input type="hidden" value="{{product.uid}}" name="product_id" id="product_id">
+                            <div><input type="text" placeholder="Name" value="{{request.user.first_name}} {{request.user.last_name}}" readonly autocomplete="off"></div>
+                            <div><input type="text" placeholder="Email" name="email"></div>
+                        </div>
+                    </div>
+                    <div class="rating">
+                        <span>Your rating:</span>
+                        <div class="stars" >
+                            <input type="radio" name="rating" id="star5" value="5">
+                            <label for="star5"><i class="ri-star-fill"></i></label>
+                            <input type="radio" name="rating" id="star4" value="4">
+                            <label for="star4"><i class="ri-star-fill"></i></label>
+                            <input type="radio" name="rating" id="star3" value="3">
+                            <label for="star3"><i class="ri-star-fill"></i></label>
+                            <input type="radio" name="rating" id="star2" value="2">
+                            <label for="star2"><i class="ri-star-fill"></i></label>
+                            <input type="radio" name="rating" id="star1" value="1">
+                            <label for="star1"><i class="ri-star-fill"></i></label>
+                        </div>
+                    </div>
+                    <div><input type="text" placeholder="Review title" name="title" required></div>
+                    <div> <textarea placeholder="Your Review is..." cols="30" rows="5" name="comment" minlength="30" required></textarea></div>
+                    <div class="button">
+                        <button type="submit" class="secondary-btn">submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/single.js' %}"></script>  
+    <script src="{% static 'js/jquery.js' %}"></script>
+    <script src="{% static 'js/custom.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script> 
+    <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script> 
+    <script>
+    
+    var thumbImage = new Swiper(".thumbnail-image", {
+      loop: true,
+      spaceBetween: 15,
+      slidesPerView: 1,
+      direction:'vertical',
+      freeMode: true,
+      watchSlidesProgress: true,
+      
+      
+    });
+
+    var mainImage = new Swiper(".main-imgage", {
+      loop: true,
+      autoHeight: true,
+      pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+      thumbs: {
+        swiper: thumbImage,
+      },
+    });
+
+    function get_correct_price(size){
+    window.location.href = window.location.pathname + `?size=${size}`  
+    }
+    
+    alertify.set('notifier','position', 'top-right');
+    {% for msg in messages %}
+        alertify.success('{{msg}}');
+    {% endfor %}
+
+    
+    </script>
+        
+</body>
+</html>

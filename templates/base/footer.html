@@ -1,0 +1,174 @@
+<footer>
+    <div class="inner-footer">
+        <div class="container">
+            <div class="wrap">
+                <div class="top">
+                    <div class="subscribe">
+                        <h3>Get updates first</h3>
+                        <p class="grey-color">Enter your email</p>
+                        <form action="" class="search">
+                            <i class="ri-mail-line"></i>
+                            <input type="text" class="input" placeholder="Enter your Email.">
+                            <input type="submit" class="submit">
+                            <i class="ri-arrow-right-line"></i>
+                        </form>
+                    </div>
+                    <div class="list-block">
+                        <h3 class="dot-title">Service</h3>
+                        <ul>
+                            <li trigger-button data-target="data-delivery"><a>Delivery Information</a></li>
+                            <li trigger-button data-target="data-terms"><a>Terms &amp; Conditions</a></li>
+                            <li trigger-button data-target="data-cancel"><a>Cancellation Policy</a></li>
+                            <li trigger-button data-target="data-privacy"><a>Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                    <div class="list-block">
+                        <h3 class="dot-title">Pages</h3>
+                        <ul>
+                            <li><a href="{% url "index" %}">Home</a></li>
+                            <li><a href="{% url 'login' %}">Login</a></li>
+                            <li><a href="{% url 'register' %}">Register</a></li>
+                            <li><a href="{% url 'cart' %}">Cart</a></li>
+                            <li><a href="{% url 'checkout' %}">Checkout</a></li>
+                            <li><a href="{% url 'wishlist' %}">Wishlist</a></li>
+                            <li><a href="{% url 'order' %}">My Orders</a></li>
+                        </ul>
+                    </div>
+                    <div class="list-block">
+                        <h3 class="dot-title">Head office</h3>
+                        <div class="comp-address grey-color">
+                            <p>Haringhata, Subarnapur <br>Nadia, WB, India </p>
+                            
+                            <p>
+                                <a>+91 81590 65990</a>
+                                <br>
+                                <a>sales.nikammo@gmail.com</a>
+                            </p>
+                            <p>
+                                Weekday: 8am to 8pm <br>
+                                Zipcode:741249<br>
+                                Opens Everyday.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bottom">
+                    <div class="list-inline">
+                        <ul>
+                            <li><a href="https://www.facebook.com/profile.php?id=61550954371399&mibextid=ZbWKwL"><i class="ri-facebook-line"></i></a></li>
+                            <li><a href="https://instagram.com/nikammo_official?igshid=NTc4MTIwNjQ2YQ=="><i class="ri-instagram-line"></i></a></li>
+                            <li><a href=""><i class="ri-youtube-line"></i></a></li>    
+                            <li><a href=""><i class="ri-twitter-line"></i></a></li>                                   
+                        </ul>
+                    </div>
+                    <div class="copyright">
+                        <p>Proudly | Crafted in India</p>
+                    </div>
+                    <div class="copyright">
+                        <p> 2024 Nikammo's Tees | No rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer> 
+
+
+
+
+<div id="data-privacy" class="data-popup d-review">
+    <div class="wrap">
+        <div class="data-content">
+            <a class="close-trigger" close-button><i class="ri-close-line"></i></a>
+            <h3>Privacy policy</h3>
+            <form >
+            <div><input type="text" value="Information We Collect:"></div>
+            <div><b> Personal Information:</b> This includes your name, email address(optional), postal address, phone number, and payment information when you make a purchase.</div>
+
+            <div><b> Browsing Information:</b>We may collect information about the pages you visit, products you view, and your interaction with our website. This information helps us improve our services and provide you with a better shopping experience.</div>
+
+            <div><b>Device and Usage Information:</b> We do not collect any information about your device.</div>
+
+            <div><input type="text" value="How We Use Your Information:"></div>
+            <div><b> Order Processing:</b> To process and fulfill your orders, send order confirmations, shipping updates, and provide customer support.</div>
+
+            <div><b> Personalization:</b>To tailor your shopping experience by showing you relevant products, offers, and recommendations.</div>
+
+            <div><b>Communication:</b> To send you promotional materials, newsletters, and updates about our products and services. You can opt out of these communications at any time.</div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="data-cancel" class="data-popup d-review">
+    <div class="wrap">
+        <div class="data-content">
+            <a class="close-trigger" close-button><i class="ri-close-line"></i></a>
+            <h3>Cancellation policy</h3>
+            <form >
+            <div><input type="text" value="Thank you for shopping at NIKAMMO. We understand that sometimes circumstances may change, and you may need to cancel your order. Please take a moment to review our cancellation policy outlined below:" readonly></div>
+            <div><b> Order Cancellation Period:</b> Customers have a option from the time of order placement to request a cancellation. After this period, the order may have entered the delivered phase and may not be eligible for cancellation.</div>
+
+            <div><b> Cancellation Process:</b>To request an order cancellation, customers must visit my orders page located on header menu in side My Account section.</div>
+
+            <div><b>Cancellation Eligibility:</b> Orders that have already been shipped or delivered are not eligible for cancellation.</div>
+            
+            <div><b> Refund Process:</b> If the cancellation request is made and the order has not yet been 'out for shipping', a full refund will be issued to the original payment method within [3-4] business days.If the order in out for shipping, We may charge some cancellation money varies upon the size of order.</div>
+
+            <div><b>  Failure to Accept Delivery: </b>If a customer fails to accept delivery of an order, it may be treated as a cancellation. In such cases, the refund amount will be subject to deductions for shipping and handling costs.</div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="data-terms" class="data-popup d-review">
+    <div class="wrap">
+        <div class="data-content">
+            <a class="close-trigger" close-button><i class="ri-close-line"></i></a>
+            <h3> Terms & Conditions: </h3>
+            <form >
+            <div><input type="text" value="Thank you for shopping at NIKAMMO. Please take a moment to Terms & conditions outlined below:" readonly></div>
+            <div><b>  Account Information:</b> You are responsible for maintaining the confidentiality of your account information and password. You agree to accept responsibility for all activities that occur under your account.</div>
+
+            <div><b> Product Information: </b>We strive to provide accurate product information, including descriptions, images, and prices. However, we do not guarantee that such information is error-free. We reserve the right to correct any errors, inaccuracies, or omissions and to change or update information at any time without prior notice.</div>
+
+            <div><b> Prices and Payments:</b> All prices are in [currency] and do not include taxes, duties, or shipping fees unless otherwise stated. Payment is required at the time of purchase. We accept various payment methods, and by using them, you agree to our payment policies.</div>
+
+            <div><b> Order Confirmation:</b> Once you place an order, We will update in your order page.</div>
+
+            <div><b> Prices and Payments:</b> All prices are in INR and do not include taxes, or shipping fees unless otherwise stated. We accept various payment methods, and by using them, you agree to our payment policies.</div>
+
+            <div><b> Order Acceptance:</b> We reserve the right to accept or decline any order for any reason. If we are unable to fulfill an order, we will notify you and provide a refund if applicable.</div>
+
+            <div><b> Return Policy:</b> We offer a 4-5 day return period for eligible items. To initiate a return, please contact our customer service team.</div>
+
+            <div><b> Refunds:</b> Refunds will be issued in accordance with our Refund Policy, which you can find on our website.</div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="data-delivery" class="data-popup d-review">
+    <div class="wrap">
+        <div class="data-content">
+            <a class="close-trigger" close-button><i class="ri-close-line"></i></a>
+            <h3> Delivery Information: </h3>
+            <form >
+            <div><b> Shipping Options:</b>We offer a range of shipping options to cater to your needs. </div>
+
+            <div><b> Shipping Partners: </b>We work with reputable shipping partners to ensure the safe and timely delivery of your orders. Our partners are chosen based on their reliability and coverage to ensure that your package reaches you in the best possible condition.</div>
+
+            <div><b> Shipping Charges:</b>Shipping charges are calculated based on factors such as the shipping method, package weight, destination, and any applicable promotions. You will see the total shipping cost during the checkout process before making your payment. We deliver freew of cost order over RS/-300</div>
+
+            <div><b> Contact Us:</b> If you have any questions or concerns about your delivery, feel free to reach out to our customer support team.</div>
+            <hr>
+
+            Thank you for shopping with NIKAMMO. We appreciate your business and look forward to delivering a seamless shopping experience.
+
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,393 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="e-commerce, online store, products, t-shirt store, shopping, nikammo, nikamo">
+    <meta name="author" content="Nikammo Crafting">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Experience excellence with our handpicked collection of premium Tshirt. Shop confidently, knowing you're getting the highest quality items from Nikammo.">
+    <title>Premium Tshirt Guaranteed | Nikammo Fashion Store</title>
+    <link rel='icon' href='/static/assets/favicon.ico' type='image/x-icon'>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />       
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>      
+</head>
+<body>
+    <div id="page" class="page-home">
+        {% include 'base/header.html' %}
+        <main>
+            <!-- SLIDER Start  -->
+            <div class="slider">
+                <div class="sliderbox swiper">
+                    <div class="wrap swiper-wrapper">
+                        {% for banner in banner %}
+                        <div class="item swiper-slide">
+                            <div class="image">
+                                <div class="ob-cover">
+                                    <img src="/media/{{banner.img}}" alt="">
+                                </div>
+                                <div class="title-info">
+                                    <div class="container wide">
+                                        <div class="wrap">
+                                            {% if banner.discount %}
+                                            <span class="price">{{banner.discount}}%</span>
+                                            {% endif %}
+                                            {% if banner.alt_text %}
+                                            <h3 class="title">{{banner.alt_text}}</h3>
+                                            {% endif %}
+                                            {% if banner.target_url %}
+                                            <div class="button"><a class="primary-btn" href="{{banner.target_url}}">Shop Now</a></div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> 
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="custom-pagination">
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </div>     
+            <!-- SLIDER End -->  
+                        
+            <!-- Carousel start  -->
+            <div class="carousel">
+                <div class="container">
+                    <div class="wrap">
+                        <div class="heading">
+                            <h2 class="title">New Arrivals</h2>
+                        </div>
+                        <div class="inner-wrapper">
+                            <div class="dotgrid carouselbox swiper">
+                                <div class="wrapper swiper-wrapper">
+                                    {% for product in new_arrival %}
+                                    <div class="item swiper-slide">
+                                        <div class="dot-image">
+                                            <a href="{% url 'get_products' product.slug %}" class="product-permalink"></a>
+                                            <div class="thumbnail">
+                                                <img src="/media/{{product.product_images.first.image}}" alt="">
+                                            </div>
+                                            <div class="thumbnail hover">
+                                                <img src="./media/{{product.product_images.last.image}}" alt="">
+                                            </div>
+                                            <div class="actions">
+                                                <ul >
+                                                    <li><a href="/addtowishlist/?product_id={{product.uid}}"><i class="ri-heart-line"></i></a></li>
+                                                    <li><a style="visibility: hidden;"></a></li>
+                                                    <li><a href="{% url 'get_products' product.slug %}"><i class="ri-eye-line"></i></a></li>
+                                                </ul>
+                                            </div>
+                                            <div class="label"><span>-{{product.discount}}%</span></div>
+                                        </div>
+                                        <div class="dot-info">
+                                            <h2 class="dot-title"><a href="{% url 'get_products' product.slug %}">{{product.product_name}}</a></h2>
+                                            <div class="product-price">
+                                                <span class="before">₹{{product.before_discounted_price}}.00</span>
+                                                <span class="current">₹{{product.price}}.00</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="nav">
+                                <div class="swiper-button-next">
+                                    <i class="ri-arrow-right-line"></i>
+                                </div>
+                                <div class="swiper-button-prev">
+                                    <i class="ri-arrow-left-line"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Carousel end  -->
+           
+            <!-- BANER Start- -->
+            <div class="banner">
+                <div class="container">
+                    <div class="wrap">
+                        <div class="content">
+                            <span>Promo</span>
+                            <h1 class="title">Get ready! <br>Festival is coming</br></h1>
+                             <div class="button"><a class="primary-btn" href="">Grab Instant</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- BANER End----- -->
+
+            <!-- Carousel start  -->
+            <div class="carousel">
+                <div class="container">
+                    <div class="wrap">
+                        <div class="heading">
+                            <h2 class="title">Trending Deals of the day</h2>
+                        </div>
+                        <div class="inner-wrapper">
+                            <div class="dotgrid carouselbox swiper">
+                                <div class="wrapper swiper-wrapper">
+                                    {% for product in trending %}
+                                    <div class="item swiper-slide">
+                                        <div class="dot-image">
+                                            <a href="{% url 'get_products' product.slug %}" class="product-permalink"></a>
+                                            <div class="thumbnail">
+                                                <img src="/media/{{product.product_images.first.image}}" alt="">
+                                            </div>
+                                            <div class="thumbnail hover">
+                                                <img src="./media/{{product.product_images.last.image}}" alt="">
+                                            </div>
+                                            <div class="actions">
+                                                <ul>
+                                                    <li><a href="/addtowishlist/?product_id={{product.uid}}"><i class="ri-heart-line"></i></a></li>
+                                                    <li><a style="visibility: hidden;"></a></li>
+                                                    <li><a href="{% url 'get_products' product.slug %}"><i class="ri-eye-line"></i></a></li>
+                                                </ul>
+                                            </div>
+                                            <div class="label"><span>-{{product.discount}}%</span></div>
+                                        </div>
+                                        <div class="dot-info">
+                                            <h2 class="dot-title"><a href="{% url 'get_products' product.slug %}">{{product.product_name}}</a></h2>
+                                            <div class="product-price">
+                                                <span class="before">₹{{product.before_discounted_price}}.00</span>
+                                                <span class="current">₹{{product.price}}.00</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="nav">
+                                <div class="swiper-button-next">
+                                    <i class="ri-arrow-right-line"></i>
+                                </div>
+                                <div class="swiper-button-prev">
+                                    <i class="ri-arrow-left-line"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Carousel end  -->
+
+             <!-- BLOG Start---- -->
+             {% if blog %}
+             <div class="fromblog">
+                 <div class="container">
+                    <div class="wrap">
+                        <div class="heading">
+                            <h2 class="title">From the Blog</h2>
+                        </div>
+                        <div class="dotgrid scrollto">
+                            <div class="wrapper">
+                                <div class="item">
+                                    <div class="dot-image">
+                                        <div class="thumbnail hover">
+                                            <a href="">
+                                                <img src="assets/blog_01.jpg" alt="">
+                                            </a>
+                                        </div>
+    
+                                    </div>
+                                    <div class="dot-info">
+                                        <a href="">Tshirt</a>
+                                        <h3 class="dot-title">
+                                            <a href="">What is easier knitrting or ciutting?</a>
+                                        </h3>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="dot-image">
+                                        <div class="thumbnail hover">
+                                            <a href="">
+                                                <img src="assets/blog_02.jpg" alt="">
+                                            </a>
+                                        </div>
+    
+                                    </div>
+                                    <div class="dot-info">
+                                        <a href="">Menswear</a>
+                                        <h3 class="dot-title">
+                                            <a href="">What is easier knitrting or ciutting?</a>
+                                        </h3>
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <div class="dot-image">
+                                        <div class="thumbnail hover">
+                                            <a href="">
+                                                <img src="assets/blog_03.jpg" alt="">
+                                            </a>
+                                        </div>
+    
+                                    </div>
+                                    <div class="dot-info">
+                                        <a href="">Women'swear</a>
+                                        <h3 class="dot-title">
+                                            <a href="">What is easier knitrting or ciutting?</a>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            <!-- BLOG End--- -->
+
+            <!-- Insta Start------>
+            {% if socialmedia %}
+            <div class="frominsta">
+                <div class="container wide">
+                    <div class="wrap">
+                        <div class="heading">
+                            <h2 class="title">Popular of social Media</h2>
+                        </div>
+                        <div class="dotgrid scrollto">
+                            <div class="wrapper">
+                                {% for social in socialmedia %}
+                                <div class="item">
+                                    <div class="dot-image">
+                                        <a href=""></a>
+                                        <div class="thumbnail">
+                                            <img src="/media/{{social.img}}" alt="">
+                                        </div>
+                                        <div class="actions">
+                                            <a href=""><i class="ri-instagram-line"></i> </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}  
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            <!-- Insta End------>
+
+            <!-- Product Guide Start  -->
+            {% if sizeguide %}
+            <div class="guide">
+                <div class="container">
+                    <div class="wrap">
+                        <div class="heading">
+                            <h2 class="title">Product Size Guide</h2>
+                        </div>
+                        <div class="dotgrid scrollto">
+                            <div class="wrapper">
+                                {% for item in sizeguide %}
+                                <div class="item">
+                                    <div class="dot-image">
+                                        <div class="thumbnail hover">
+                                            <img src="/media/{{item.img}}" alt="">
+                                        </div>
+                                    </div>
+                                    <dot class="dot-info">
+                                        <h3 class="dot-title"><b>Waist:</b> Inches=>{{item.waist}}</h3>
+                                        <p class="grey-color"><b>Chest:</b> Inches=>{{item.chest}} </p>
+                                    </dot>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            <!-- Product Guide End  -->
+        </main>
+        {% include 'base/footer.html' %}
+    </div>
+    <div class="overlay" data-overlay></div>
+
+    <!-- Mobile Menu Start -->
+    {% include 'base/sidemenu.html' %}
+    <!-- Mobile Menu End --> 
+
+    
+
+    <!-- Custom Javascript link start -->
+    <script src="{% static 'js/single.js' %}"></script>    
+    <!--end-->
+    <script>
+    // SLIDER 
+    const swiper = new Swiper('.sliderbox', {
+        
+        loop: true,
+        effect: 'fade',
+        autoHeight: true,
+        autoplay: true,
+      
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+        },       
+    });
+
+    // CAROUSEL 
+
+    const carousel = new Swiper('.carouselbox', {  
+        speed: 1000,
+        spaceBetween: 30,
+        slidesPerView: 'auto',
+        centeredSlides: true,    
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+        },
+        breakpoints: {
+            481: {
+                slidesPerView: 2,
+                slidesPerGroup: 1,
+                centeredSlides: false,
+            },
+            640: {
+                slidesPerView: 3,
+                slidesPerGroup: 3,
+                centeredSlides: false,
+            },
+            992: {
+                slidesPerView: 4,
+                slidesPerGroup: 4,
+                centeredSlides: false,
+            }
+        }
+    });
+    
+    // AUTOCOMPLETE PRODUCT LIST
+    var availableTags = [];
+    
+    $.ajax({
+        method: "GET",
+        url: "/product-list",            
+        success: function (response) {
+            startAutocomplete(response);
+        }
+    });
+    
+    function startAutocomplete(availableTags)
+    {
+        $( "#searchproducts" ).autocomplete({
+            source: availableTags
+        });
+    }   
+    
+
+   </script>
+  
+  
+       
+</body>
+</html>

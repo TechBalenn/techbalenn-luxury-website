@@ -1,0 +1,174 @@
+<header>
+    <div class="inner-header">
+        <div class="container wide head">
+            <div class="wrap">
+                <div class="header-left">
+                    <div class="menu-bar">
+                        <a class="menu-trigger" trigger-button data-target="mobile-menu"><i
+                                class="ri-menu-fill"></i></a>
+                    </div>
+                    <div class="list-inline">
+                        <ul>
+                            {% if user.is_authenticated %}
+                            <li><a href="{% url 'login' %}"><i class="ri-user-line"></i></a></li>
+                            {% else %}
+                            <li><a href="{% url 'register' %}"><i class="ri-user-shared-2-line"></i></a></li>
+                            {% endif %}
+                            <li><a href="{% url 'wishlist' %}"><span class="item-floating">{{wishlist_items_count}}</span>
+                                    <i class="ri-heart-line"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="header-center">
+                    <nav class="menu">
+                        <ul>
+                            <li><a href="{% url 'index' %}"><span>Home</span></a></li>
+                            <li><a href="">
+                                    <span>Catagory</span>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </a>
+                                <ul class="sub-mega">
+                                    <li>
+                                        <div class="container">
+                                            <div class="wrapper">
+                                                <div class="mega-content">
+                                                    <div class="dotgrid">
+                                                        <div class="wrapper">
+                                                            <div class="item">
+                                                                <div class="dot-image">
+                                                                    <a class="product-permalink"></a>
+                                                                    <div class="thumbnail">
+                                                                        <img src="/static/assets/product_01.jpg" alt="">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="item">
+                                                                <div class="dot-image">
+                                                                    <a class="product-permalink"></a>
+                                                                    <div class="thumbnail">
+                                                                        <img src="/static/assets/product_01b.jpg"
+                                                                            alt="">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="item">
+                                                                <div class="dot-image">
+                                                                    <a class="product-permalink"></a>
+                                                                    <div class="thumbnail">
+                                                                        <img src="/static/assets/product_02.jpg" alt="">
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="links">
+                                                        <div class="list-block">
+                                                            <h3 class="dot-title">Men's</h3>
+                                                            <ul>
+                                                                <li><a
+                                                                        href="/search-product/?productsearch=printedforman">Printed
+                                                                        Tshirt</a></li>
+                                                                <li><a
+                                                                        href="/search-product/?productsearch=plainforman">Plain
+                                                                        Tshirt</a></li>
+                                                                <li><a
+                                                                        href="/search-product/?productsearch=oversizeforman">Oversized</a>
+                                                                </li>
+                                                                <li> - - - -</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="list-block">
+                                                            <h3 class="dot-title">Women's</h3>
+                                                            <ul>
+                                                                <li><a
+                                                                        href="/search-product/?productsearch=printedforwoman">Printed
+                                                                        Tshirt</a></li>
+                                                                <li><a
+                                                                        href="/search-product/?productsearch=1/2sleeveforwoman">1/2
+                                                                        sleeve Tshirt</a></li>
+                                                                <li><a
+                                                                        href="/search-product/?productsearch=plainforwoman">Plain
+                                                                        Tshirt</a></li>
+                                                                <li> - - - - </li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="list-block">
+                                                            <h3 class="dot-title">Collaboration</h3>
+                                                            <ul>
+                                                                <li><a href="">Coming soon</a></li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li><a href="{% url 'man' %}"><span>Men's</span></a></li>
+                        </ul>
+                        <ul>
+                            {% if user.is_authenticated %}
+                            <li><a>
+                                    <div>Account</div>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </a>
+                                <ul class="sub-menu list-block">
+                                    <li><a href="{% url 'order' %}">Orders</a></li>
+                                    <li><a onclick="alert('Call us on +91 8972517617 for this! Thank you.');">Be
+                                            Partner?</a></li>
+                                    <li><a href="{% url 'index' %}">
+                                            <form method="post" action="{% url 'logout' %}">
+                                                {% csrf_token %}
+                                                <button type="submit" style="border: none; background-color: transparent; color: #687080;" >logout</button>
+                                            </form>
+                                        </a></li>
+
+
+                                </ul>
+                            </li>
+                            {% else %}
+                            <li><a href="{% url 'login' %}">
+                                    <div>Login</div>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </a>
+                                <ul class="sub-menu list-block">
+                                    <li><a href="{% url 'login' %}">Login</a></li>
+                                    <li><a href="{% url 'register' %}">Register</a></li>
+
+                                </ul>
+                            </li>
+                            {% endif %}
+                            <li><a href="{% url 'woman' %}"><span>Women's</span></a></li>
+                        </ul>
+                    </nav>
+                    <div class="branding"><a><img src="/static/assets/A2B.png" alt="" width="160" height="70"></a></div>
+                </div>
+                <div class="header-right">
+                    <div class="list-inline">
+                        <ul>
+                            <li><a trigger-button data-target="search-float"><i class="ri-search-line"></i></a></li>
+                            <li><a href="{% url 'cart' %}">
+                                    {% if request.user.is_authenticated %}
+                                    <span class="item-floating">{{cart_items_count}}</span>
+                                    {% endif %}
+                                    <i class="ri-shopping-bag-line"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="search-float" class="search-float">
+            <div class="container wide">
+                <form action="{% url 'searchproduct' %}" class="search" method="GET">
+                    <button type="submit" class="search-button"><i class="ri-search-line"></i></button>
+                    <input type="search" class="input" id="searchproducts" name="productsearch"
+                        placeholder="Search On Nikammo" required autocomplete="off">
+                    <i class="ri-close-line" close-button></i>
+                </form>
+            </div>
+        </div>
+    </div>
+</header>

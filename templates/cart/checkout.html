@@ -1,0 +1,368 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="keywords" content="e-commerce, online store, products, t-shirt store, shopping">
+    <meta name="author" content="Nikammo Crafting">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Experience excellence with our handpicked collection of premium Tshirt. Shop confidently, Checkout Your Cart.">
+    <title>Secure Payment : Login>Enter Shipping Address>Choose Payment option | Nikammo.com</title>
+    <link rel='icon' href='/static/assets/favicon.ico' type='image/x-icon'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script> 
+    
+</head>
+<body>
+    <div id="page" class="page-checkout">
+        {% include 'base/header.html' %}
+        <main>
+            <div class="section">
+                <div class="container">
+                    <div class="wrap">
+                        <div class="content">                                                  
+                            <div class="checkout-address">
+                                <h2 class="Billing-Address">Billing Address </h2>
+                                <form method="post" action="{% url 'placeorder' %}" id="myform">
+                                    {% csrf_token %}
+                                    <div class="dotgrid">
+                                        {% if profile %}
+                                        <div>
+                                            <label for="">First Name</label>
+                                            <input type="text" name="name" value="{{request.user.first_name}} {{request.user.last_name}}" autocomplete="off" required>
+                                        </div>
+                                        <div>
+                                            <label for="state">State</label>
+                                            <select name="state" id="state">
+                                              <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                              <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                              <option value="Assam">Assam</option>
+                                              <option value="Andaman and Nicobar">Andaman and Nicobar</option> 
+                                              <option value="Bihar">Bihar</option>
+                                              <option value="Chhattisgarh">Chhattisgarh</option>
+                                              <option value="Chandigarh">Chandigarh</option>
+                                              <option value="Delhi">Delhi</option> 
+                                              <option value="Dadra and Nagar Haveli">Dadra and Nagar Haveli</option> 
+                                              <option value="Daman and Diu">Daman and Diu</option> 
+                                              <option value="Goa">Goa</option>
+                                              <option value="Gujarat">Gujarat</option>
+                                              <option value="Haryana">Haryana</option>
+                                              <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                              <option value="Jharkhand">Jharkhand</option>
+                                              <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                                              <option value="Kerala">Kerala</option>
+                                              <option value="Karnataka">Karnataka</option>
+                                              <option value="Lakshadweep">Lakshadweep</option>
+                                              <option value="Ladakh">Ladakh</option>
+                                              <option value="Maharashtra">Maharashtra</option>
+                                              <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                              <option value="Manipur">Manipur</option>
+                                              <option value="Meghalaya">Meghalaya</option>
+                                              <option value="Mizoram">Mizoram</option>
+                                              <option value="Nagaland">Nagaland</option>
+                                              <option value="Odisha">Odisha</option>
+                                              <option value="Punjab">Punjab</option>
+                                              <option value="Puducherry">Puducherry</option> 
+                                              <option value="Rajasthan">Rajasthan</option>
+                                              <option value="Sikkim">Sikkim</option>
+                                              <option value="Tamil Nadu">Tamil Nadu</option>
+                                              <option value="Telangana">Telangana</option>
+                                              <option value="Tripura">Tripura</option>     
+                                              <option value="Uttar Pradesh">Uttar Pradesh</option> 
+                                              <option value="Uttarakhand">Uttarakhand</option> 
+                                              <option value="West Bengal">West Bengal</option> 
+                                              {% if profile.state %}
+                                              <option value="{{profile.state}}" selected="selected">{{profile.state}} | Saved</option>
+                                              {% endif %}
+                                            </select> 
+                                        </div>
+                                        <div>
+                                            <label for="country">Country/Region</label>
+                                            <select name="country" id="country" required>
+                                                <option value="India">India</option>
+                                                {% if profile.country %}
+                                                <option value="{{profile.country}}" selected="selected">{{profile.country}} | Saved</option>
+                                                {% endif %}
+                                                
+                                            </select> 
+                                        </div>
+                                        <div>
+                                            <label for="">Street Adress</label>
+                                            <input type="text" placeholder="Street adress name" value="{{profile.locality}}" name="locality" autocomplete="off" required>
+                                        </div>
+                                        <div>
+                                            <label for="">Pin Code</label>
+                                            <input type="text" placeholder="Zipcode" value="{{profile.zipcode}}" name="zipcode" autocomplete="off">
+                                        </div>
+                                        <div>
+                                                <div>
+                                                    <label for="">Phone</label>
+                                                    <input type="text" placeholder="e.g 1800-245-366" name="phone" value="{{profile.phone}}" autocomplete="off" required>
+                                                </div>   
+                                                <div>
+                                                    <label for="">City</label >
+                                                    <input type="text" placeholder="City" name="city" value="{{profile.city}}" autocomplete="off" required>
+                                                </div>                               
+                                        </div>  
+                                        {% else %}
+                                        <div>
+                                            <label for="">First Name</label>
+                                            <input type="text" name="name" value="{{request.user.first_name}} {{request.user.last_name}}" autocomplete="off" required>
+                                        </div>
+                                        <div>
+                                            <label for="state" >State</label>
+                                            <select name="state" id="state" placeholder="e.g.west Bengal" required>
+                                                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                                <option value="Assam">Assam</option>
+                                                <option value="Andaman and Nicobar">Andaman and Nicobar</option> 
+                                                <option value="Bihar">Bihar</option>
+                                                <option value="Chhattisgarh">Chhattisgarh</option>
+                                                <option value="Chandigarh">Chandigarh</option>
+                                                <option value="Delhi">Delhi</option> 
+                                                <option value="Dadra and Nagar Haveli">Dadra and Nagar Haveli</option> 
+                                                <option value="Daman and Diu">Daman and Diu</option> 
+                                                <option value="Goa">Goa</option>
+                                                <option value="Gujarat">Gujarat</option>
+                                                <option value="Haryana">Haryana</option>
+                                                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                                <option value="Jharkhand">Jharkhand</option>
+                                                <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                                                <option value="Kerala">Kerala</option>
+                                                <option value="Karnataka">Karnataka</option>
+                                                <option value="Lakshadweep">Lakshadweep</option>
+                                                <option value="Ladakh">Ladakh</option>
+                                                <option value="Maharashtra">Maharashtra</option>
+                                                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                                <option value="Manipur">Manipur</option>
+                                                <option value="Meghalaya">Meghalaya</option>
+                                                <option value="Mizoram">Mizoram</option>
+                                                <option value="Nagaland">Nagaland</option>
+                                                <option value="Odisha">Odisha</option>
+                                                <option value="Punjab">Punjab</option>
+                                                <option value="Puducherry">Puducherry</option> 
+                                                <option value="Rajasthan">Rajasthan</option>
+                                                <option value="Sikkim">Sikkim</option>
+                                                <option value="Tamil Nadu">Tamil Nadu</option>
+                                                <option value="Telangana">Telangana</option>
+                                                <option value="Tripura">Tripura</option>     
+                                                <option value="Uttar Pradesh">Uttar Pradesh</option> 
+                                                <option value="Uttarakhand">Uttarakhand</option> 
+                                                <option value="West Bengal">West Bengal</option> 
+                                            </select> 
+                                        </div>
+                                        <div>
+                                            <label for="country">Country/Region</label>
+                                            <select name="country" id="country" required>
+                                                <option value="India">India</option>
+                                            </select> 
+                                        </div>
+                                        <div>
+                                            <label for="">Street Adress</label>
+                                            <input type="text" placeholder="e.g. Barmunia,South 24 pgs,Newtown" name="locality" autocomplete="off" required>
+                                        </div>
+                                        <div>
+                                            <label for="">Pin Code</label>
+                                            <input type="text" placeholder="e.g. 743502" name="zipcode" autocomplete="off" required>
+                                        </div>
+                                        <div>
+                                                <div>
+                                                    <label for="">Phone</label>
+                                                    <input type="text" placeholder="e.g. 1800-245-366" value="{{request.user}}" name="phone" autocomplete="off" required>
+                                                </div>   
+                                                <div>
+                                                    <label for="">City</label >
+                                                    <input type="text" placeholder="e.g. kolkata" name="city" autocomplete="off" required>
+                                                </div>                               
+                                        </div> 
+                                        {% endif %}
+
+                                    </div>
+                                </form> 
+                            </div>
+
+                            <div class="checkout-products has-bg">
+                                <div class="order-summary">
+                                    <div class="wrapper">
+                                        <h2>Order Summary</h2>
+                                        <div class="product-list">
+                                            <ul>
+                                                {% for item in cart_items %}
+                                                <li>
+                                                    <a href="{% url 'get_products' item.product.slug %}" class="grouping">
+                                                        <div class="thumbnail ob-cover"> 
+                                                            <span class="item-floating">{{item.product_qty}}</span>                                                          
+                                                            <img src="/media/{{item.product.product_images.first.image}}" alt="">                                                          
+                                                        </div>
+                                                    </a>
+                                                    <div class="variats">
+                                                        <h4 class="dot-title"><a href="">{{item.product}}</a></h4>
+                                                        <div class="color grey-color">
+                                                            <span>Color:</span>
+                                                            <span>Toska</span>
+                                                        </div>
+                                                        <div class="size grey-color">
+                                                            <span>Size:</span>
+                                                            <span>{{item.size_name}}</span>
+                                                        </div>
+                                                        <div class="price-item">
+                                                            <span>₹{{item.price}}</span>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                                {% endfor %}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="total-summary has-bg">
+                                    <div class="wrapper cart-footer">
+                                        <form class="payment-options list-inline">
+                                            <span>Select payment</span>                                            
+                                            <ul>                                                
+                                                <li>
+                                                    <button type="submit" form="myform" name="upi" ><img class="paytm" src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/batman-returns/logos/Wallets.gif" class="_32J7lJ"></button>
+                                                    <span>UPI</span>
+                                                </li>
+                                                <li>
+                                                    <button type="button"><img class="paytm" src="{% static 'assets/bhim.png' %}"></button>
+                                                    <span>BHIM/UPI</span>
+                                                </li>
+                                                {% if amount > 500 %}
+                                                <li>
+                                                    <button type="submit" disabled><img class="paytm" src="{% static 'assets/cash.png' %}"></button>
+                                                    <span style="color: gray;">CoD</span>
+                                                </li>
+                                                {% endif %}
+                                                {% if amount < 500 %}
+                                                <li>
+                                                    <button type="submit" form="myform"><img class="paytm" src="{% static 'assets/cash.png' %}"></button>
+                                                    <span>CoD</span>
+                                                </li>
+                                                {% endif %}
+                                            </ul>
+                                        </form>
+                                        <div class="math-pricing">
+                                            <ul>
+                                                <li>
+                                                    <span>Subtotal</span>
+                                                    <span class="value">₹{{amount}}</span>
+                                                </li>
+                                                <li class>
+                                                    <span>Shipping Charge</span>
+                                                    <span class="value">Free</span>
+                                                </li>
+                                                <li class="total">
+                                                    <span>Total</span>
+                                                    <span class="value">₹{{totalamount}}</span>
+                                                </li>
+                                                <li>
+                                                    <span>(Including All)+</span>
+                                                </li>
+                                                {% if amount > 500 %}
+                                                <li>
+                                                    <span>Sorry! Cash on delivery is not available.</span>
+                                                </li>
+                                                {% endif %}
+                                            </ul>
+                                        </div> 
+                                    </div>
+                                </div>
+                            </div>
+                            </form>  
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+        </main>
+        {% include 'base/footer.html' %}
+    </div>
+    <div class="overlay" data-overlay></div>
+
+    <!-- Mobile Menu Start -->
+    {% include 'base/sidemenu.html' %}
+    <!-- Mobile Menu End --> 
+
+    <div id="data-address" class="data-popup d-review">
+        <div class="wrap">
+            <div class="data-content">
+                <a class="close-trigger" close-button><i class="ri-close-line"></i></a>
+                <h3>Choose Here</h3>
+                <form action="">
+                    <form action="">
+                        {% for ad in add %}
+                        <div class="pop-address">
+                            <input type="radio" name="custid" id="custadd{{forloop.counter}}" class="address-type" value="{{ad.id}}" readonly>
+                            <label for="custadd{{forloop.counter}}">{{ad.id}}</label><br>
+
+                            <a class="address-remove"><i class="ri-close-line"></i></a>
+                        </div>
+                        {% endfor %}
+                    </form>
+                    <div class="add-button">
+                        <button type="submit" class="secondary-btn">Add address</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Javascript link start -->
+    <script src="{% static 'js/single.js' %}"></script>       
+    <script src="{% static 'js/checkout.js' %}"></script>      
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script> 
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <!--end-->
+
+   <script>
+    var options = {
+    "key": "YOUR_KEY_ID", // Enter the Key ID generated from the Dashboard
+    "amount": "50000", // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
+    "currency": "INR",
+    "name": "Acme Corp", //your business name
+    "description": "Test Transaction",
+    "image": "https://example.com/your_logo",
+    "order_id": "order_9A33XWu170gUtm", //This is a sample Order ID. Pass the `id` obtained in the response of Step 1
+    "handler": function (response){
+        alert(response.razorpay_payment_id);
+        alert(response.razorpay_order_id);
+        alert(response.razorpay_signature)
+    },
+    "prefill": { //We recommend using the prefill parameter to auto-fill customer's contact information, especially their phone number
+        "name": "Gaurav Kumar", //your customer's name
+        "email": "gaurav.kumar@example.com", 
+        "contact": "9000090000"  //Provide the customer's phone number for better conversion rates 
+    },
+    "notes": {
+        "address": "Razorpay Corporate Office"
+    },
+    "theme": {
+        "color": "#3399cc"
+    }
+    };
+var rzp1 = new Razorpay(options);
+rzp1.on('payment.failed', function (response){
+        alert(response.error.code);
+        alert(response.error.description);
+        alert(response.error.source);
+        alert(response.error.step);
+        alert(response.error.reason);
+        alert(response.error.metadata.order_id);
+        alert(response.error.metadata.payment_id);
+});
+document.getElementById('rzp-button1').onclick = function(e){
+    rzp1.open();
+    e.preventDefault();
+}
+   </script>
+    
+
+</body>
+</html>

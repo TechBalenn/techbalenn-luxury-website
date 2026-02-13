@@ -1,0 +1,55 @@
+<!-- Mobile Menu Start -->
+<div id="mobile-menu" class="mobile-menu">
+    <div class="wrap">
+        <a class="close-trigger" close-button>
+            <i class="ri-cose-line"></i>
+        </a>
+        <div class="main-menu scrollto">
+            <nav class="wrapper">
+                <ul>
+                    <li><a href="{% url "index" %}"><span>Home</span></a></li>
+                    <li class="has-child"><a href="{% url 'man' %}">
+                        <span>Men's</span>
+                        <span class="child-trigger"><i class="ri-arrow-down-s-line"></i></span>
+                        </a>
+                        <ul class="sub-menu list-block">
+                            <li><a href="/search-product/?productsearch=printedforman">Printed Tshirt</a></li>
+                            <li><a href="/search-product/?productsearch=plainforman">Plain Tshirt</a></li>
+                            <li><a href="/search-product/?productsearch=oversizeforman">Oversized</a></li>
+                            
+                        </ul>
+                    </li>
+                    <li><a href="{% url 'order' %}"><span>My order</span></a></li>
+                    <li><a href="{% url "wishlist" %}"><span>Wishlist</span></a></li>
+                    <li class="has-child"><a href="{% url 'woman' %}">
+                        <span>Women's</span>
+                        <span class="child-trigger"><i class="ri-arrow-down-s-line"></i></span>
+                        </a>
+                        <ul class="sub-menu list-block">
+                            <li><a href="/search-product/?productsearch=printedforwoman">Printed Tshirt</a></li>
+                            <li><a href="/search-product/?productsearch=1/2sleeveforwoman">1/2 sleeve Tshirt</a></li>
+                            <li><a href="/search-product/?productsearch=plainforwoman">Plain Tshirt</a></li>
+                            
+                        </ul>
+                    </li>
+                    <li><a href="{% url 'index' %}">
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" style="border: none; background-color: transparent; color: #212121;" >Logout</button>
+                        </form>
+                    </a></li>
+                </ul>
+            </nav>
+            <div class="button">
+                {% if user.is_authenticated %}
+                <div> <br>Hi, {{request.user.first_name}}</br></div>
+                {% else %}
+                <a href="{% url "login" %}" class="secondary-btn">Login</a>
+                {% endif %}
+               
+               <a href="{% url "register" %}" class="primary-btn">Register</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Mobile Menu End --> 

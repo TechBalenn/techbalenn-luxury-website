@@ -1,0 +1,336 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="e-commerce, online store, products, t-shirt store, shopping">
+    <meta name="author" content="Nikammo Crafting">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Experience excellence with our handpicked collection of premium Tshirt. Shop confidently, See your order history here.">
+    <link rel='icon' href='/static/assets/favicon.ico' type='image/x-icon'>
+    <title>Nikammo.com -- See Your Order History Here</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />     
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>   
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css"/>
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css"/>   
+    
+</head>
+<body>
+    <div id="page" class="page-cart">
+        {% include 'base/header.html' %}
+        <main>
+            <div class="section">
+                <div class="container">
+                    <div class="wrap">
+                        {% if order %}
+                        <div class="content">
+                            <div class="cart-table">
+                                <div class="product-list has-bg">
+                                    <div class="table-title">
+                                        <ul>
+                                            <li class="dotgrid">
+                                                <div class="grouping wrapper">
+                                                    <span></span>
+                                                    <span>Product</span>
+                                                </div>
+                                                <div class="grouping wrapper">
+                                                    <span>Status</span>
+                                                    <span></span>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="table-content">
+                                        <ul>                                            
+                                            {% for item in order %}
+                                            <li class="dotgrid product_data">
+                                                <div class="grouping wrapper">
+                                                    
+                                                    <div class="thumbnail ob-cover">
+                                                        <a href="{% url 'get_products' item.product.slug %}">
+                                                            <img src="/media/{{item.product.product_images.first.image}}" alt="">
+                                                        </a>
+                                                    </div>
+                                                    <div class="variats">
+                                                        <h4 class="dot-title"><a href="">{{item.product}}</a></h4>
+                                                        <div class="color grey-color">
+                                                            <span>Order-id : </span>
+                                                            <span style="font-size: smaller;">{{item.uid}}</span>
+                                                        </div>
+                                                        <div class="size grey-color">
+                                                            <span>Size:</span>
+                                                            <span>{{item.size}}</span>
+                                                        </div>
+                                                        <div class="size grey-color">
+                                                            <span>Price:</span>
+                                                            <span>{{item.price}}</span>
+                                                        </div>
+                                                        
+                                                    </div>
+                                                </div>
+                                                <div class="grouping wrapper">
+                                                    <a><i>{{item.status}}</i></a>
+                                                    <div class="quantity">
+                                                        <div class="control">
+                                                            {% if item.status == "Delivered" and item.is_return and not item.is_replacement %}
+                                                                <p class="return_uid" style="display: none;">{{item.uid}}</p>
+                                                                <a class="cancel-btn return-extract" trigger-button data-target="data-return">Return</a>
+                                                            {% endif %}
+                                                            {% if item.status == "Delivered" and item.is_return and item.is_replacement %}
+                                                                <p class="replace_uid" style="display: none;">{{item.uid}}</p>
+                                                                <a class="cancel-btn replace-extract" trigger-button data-target="data-replace">Replace</a>
+                                                            {% endif %}
+                                                            {% if item.status == "Delivered" and item.is_replacement and not item.is_return %}
+                                                                <p class="replace_uid" style="display: none;">{{item.uid}}</p>
+                                                                <a class="cancel-btn replace-extract" trigger-button data-target="data-replace">Replace</a>
+                                                            {% endif %}
+                                                            {% if item.status == "Delivered" and not item.is_replacement and not item.is_return or item.status == "replaced" %}
+                                                                <p class="prod_id" style="display: none;">{{item.product.uid}}</p>
+                                                                <a class="cancel-btn extract-anchor" trigger-button data-target="data-review"><span style="color: rgba(233, 126, 4, 0.986);">Rate</span><i class="ri-star-fill" style="color: #FDCC0D;"></i> </a>
+                                                            {% endif %}
+                                                            {% if item.status == "Accepted" or item.status == "Out for Shipping" %}
+                                                                <p class="order_id" style="display: none;">{{item.uid}}</p>
+                                                                <a class="cancel-btn order-extract" trigger-button data-target="order-cancel">Cancel</a> 
+                                                            {% endif %}
+                                                            {% if item.status == "Canceled" %}
+                                                                <a></a>
+                                                            {% endif %}
+                                                        </div>
+                                                        
+                                                    </div>
+                                                </div>
+                                            </li>
+                                            {% endfor %}                                            
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div>
+                        <img  src="{% static 'assets/empty.jpeg' %}" alt="" srcset="">
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+
+        </main>
+        {% include 'base/footer.html' %}
+    </div>
+    <div class="overlay" data-overlay></div>
+
+    <!-- Mobile Menu Start -->
+    {% include 'base/sidemenu.html' %}
+    <!-- Mobile Menu End -->  
+
+    <div id="data-review" class="data-popup d-review">
+        <div class="wrap">
+            <div class="data-content">
+                <a class="close-trigger" close-button><i class="ri-close-line"></i></a>
+                <h3>Write a Review{{item.uid}}</h3>
+                <form method="GET" action="/review/">
+                    <div class="dotgrid">
+                        <div class="wrapper">
+                            <input type="hidden" value="" id="display-input" name="product_id">
+                            <div><input type="text" placeholder="Name" value="{{request.user.first_name}} {{request.user.last_name}}" readonly autocomplete="off"></div>
+                            <div><input type="text" placeholder="Email" name="email"></div>
+                        </div>
+                    </div>
+                    <div class="rating">
+                        <span>Your rating:</span>
+                        <div class="stars" >
+                            <input type="radio" name="rating" id="star5" value="5">
+                            <label for="star5"><i class="ri-star-fill"></i></label>
+                            <input type="radio" name="rating" id="star4" value="4">
+                            <label for="star4"><i class="ri-star-fill"></i></label>
+                            <input type="radio" name="rating" id="star3" value="3">
+                            <label for="star3"><i class="ri-star-fill"></i></label>
+                            <input type="radio" name="rating" id="star2" value="2">
+                            <label for="star2"><i class="ri-star-fill"></i></label>
+                            <input type="radio" name="rating" id="star1" value="1">
+                            <label for="star1"><i class="ri-star-fill"></i></label>
+                        </div>
+                    </div>
+                    <div><input type="text" placeholder="Review title" name="title" required></div>
+                    <div> <textarea placeholder="Please write your feedback. (e.g. How is that product? How we can Improve this?)" cols="30" rows="5" name="comment" minlength="30" required></textarea></div>
+                    <div class="button">
+                        <button type="submit" class="secondary-btn">submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="order-cancel" class="data-popup d-review">
+        <div class="wrap">
+            <div class="data-content">
+                <a class="close-trigger" close-button><i class="ri-close-line"></i></a>
+                <h3>Reason for cancelation</h3>
+                <form method="GET" action="/cancel/">
+                    <div><input type="hidden" placeholder="Review title" name="cancel_id" id="order-input" required></div>
+                        <select name="reason" id="state" required>
+                          <option value="I change my mind">I change my mind</option>
+                          <option value="I want to change delivery address">I want to change delivery address</option>
+                          <option value="Price of product has now decreased">Price of product has now decreased</option>
+                          <option value="I want to change payment option">I want to change payment option </option>       
+                          <option value="I'm worried about ratings/reviews">I'm worried about ratings/reviews</option>   
+                          <option value="I want to change payment mode">I want to change payment mode</option>   
+                          <option value="My reason is not listed here">My reason is not listed here</option>                                     
+                        </select>      
+                    <div> <textarea placeholder="Describe shortly your reason. What is the problem? How we can improve this?" cols="30" rows="5" name="comment" minlength="20" required></textarea></div>
+                    <div class="button">
+                        <button type="submit" class="secondary-btn">submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="data-return" class="data-popup d-review">
+        <div class="wrap">
+            <div class="data-content">
+                <a class="close-trigger" close-button><i class="ri-close-line"></i></a>
+                <h3>Reason for return</h3>
+                <form method="GET" action="/return/">
+                    <div><input type="hidden" placeholder="Review title" name="return_id" id="return-input" required></div>
+                        <select name="reason" id="state" required>
+                          <option value="Product quality is not good">Product quality is not good</option>
+                          <option value="I get wrong colour/size which I ordered">I get wrong colour/size which I ordered</option>   
+                          <option value="My reason is not listed here">My reason is not listed here</option>                                     
+                        </select>      
+                    <div> <textarea placeholder="Describe your reason. (e.g. What is the problem? How we can improve this?)" cols="30" rows="5" name="comment" minlength="20" required></textarea></div>
+                    <div class="button">
+                        <button type="submit" class="secondary-btn">submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="data-replace" class="data-popup d-review">
+        <div class="wrap">
+            <div class="data-content">
+                <a class="close-trigger" close-button><i class="ri-close-line"></i></a>
+                <h3>Reason for replace</h3>
+                <form method="GET" action="/replace/">
+                    <div><input type="hidden" placeholder="Review title" name="replace_name" id="replace-input" required></div>
+                        <select name="reason" id="state" required>
+                          <option value="Product has stitch defect">Product has stitch defect</option>
+                          <option value="Product has printing default">Product has printing default</option>
+                          <option value="I get wrong colour/size which I ordered">I get wrong colour/size which I ordered</option>   
+                          <option value="My reason is not listed here">My reason is not listed here</option>                                     
+                        </select>      
+                    <div> <textarea placeholder="Describe your reason. (e.g. What is the problem? How we can improve this?)" cols="30" rows="5" name="comment" minlength="20" required></textarea></div>
+                    <div class="button">
+                        <button type="submit" class="secondary-btn">submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Custom Javascript link start -->
+    <script src="{% static 'js/single.js' %}"></script>   
+    <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script> 
+    <!--end-->
+
+    <script>
+        // for rating
+        document.addEventListener("DOMContentLoaded", function () {
+        const extractAnchors = document.querySelectorAll(".extract-anchor");
+        const displayInput = document.getElementById("display-input");
+
+        extractAnchors.forEach(anchor => {
+          anchor.addEventListener("click", function (event) {
+            event.preventDefault();
+      
+            // Extract data from the clicked div
+            const divContainer = event.target.closest(".control");
+            const extractedData = divContainer.querySelector(".prod_id").textContent;
+      
+            // Display extracted data in the input field
+            displayInput.value = extractedData;
+          });
+        });
+        });
+
+        // for cancel
+        document.addEventListener("DOMContentLoaded", function () {
+        const extractAnchors = document.querySelectorAll(".order-extract");
+        const displayInput = document.getElementById("order-input");
+
+        extractAnchors.forEach(anchor => {
+          anchor.addEventListener("click", function (event) {
+            event.preventDefault();
+      
+            // Extract data from the clicked div
+            const divContainer = event.target.closest(".control");
+            const extractedData = divContainer.querySelector(".order_id").textContent;
+      
+            // Display extracted data in the input field
+            displayInput.value = extractedData;
+          });
+        });
+        });
+
+        // for return
+        document.addEventListener("DOMContentLoaded", function () {
+            const extractAnchors = document.querySelectorAll(".return-extract");
+            const displayInput = document.getElementById("return-input");
+    
+            extractAnchors.forEach(anchor => {
+              anchor.addEventListener("click", function (event) {
+                event.preventDefault();
+          
+                // Extract data from the clicked div
+                const divContainer = event.target.closest(".control");
+                const extractedData = divContainer.querySelector(".return_uid").textContent;
+          
+                // Display extracted data in the input field
+                displayInput.value = extractedData;
+              });
+            });
+            });
+        
+        // for replace 
+        document.addEventListener("DOMContentLoaded", function () {
+            const extractAnchors = document.querySelectorAll(".replace-extract");
+            const displayInput = document.getElementById("replace-input");
+    
+            extractAnchors.forEach(anchor => {
+              anchor.addEventListener("click", function (event) {
+                event.preventDefault();
+          
+                // Extract data from the clicked div
+                const divContainer = event.target.closest(".control");
+                const extractedData = divContainer.querySelector(".replace_uid").textContent;
+          
+                // Display extracted data in the input field
+                displayInput.value = extractedData;
+              });
+            });
+            });
+    
+         alertify.set('notifier','position', 'top-right');
+         {% for msg in messages %}
+            alertify.success('{{msg}}');
+         {% endfor %}
+
+
+    </script>
+
+    
+    
+</body>
+</html>

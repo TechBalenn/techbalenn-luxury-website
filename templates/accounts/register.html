@@ -1,0 +1,42 @@
+{% extends 'base/acct.html' %}
+{% block form %}
+<form method="post">
+    {% csrf_token %}				
+    <!-- <img src="/static/assets/avatar.svg"> -->
+    <h2 class="title">Welcome</h2>
+    <h5 class="home"><a href="{% url "index" %}">Go to Home</a></h5>
+        <div class="input-div one first_name">
+                <div class="i">
+                        <i class="ri-add-circle-fill"></i>
+                </div>
+                <div class="div">
+                        <input type="text" class="input" placeholder="Name*" name="name" autocomplete="off" required>
+                </div>
+        </div>
+
+        <div class="input-div one">
+                <div class="i">
+                        <i class="fas fa-mobile"></i>
+                </div>
+                <div class="div">
+                        <input type="text" class="input" placeholder="Mobile*" name="mobile" autocomplete="off" required>
+                        
+                </div>
+        </div>
+
+        <div class="input-div one">
+                <div class="i">
+                        <i class="fas fa-name"></i>
+                </div>
+                <div class="div">
+                        <input type="text" class="input" placeholder="Email" name="email" autocomplete="off" required>
+                </div>
+                </div>
+
+    <span class="new">Already a nikammo? <a href="{% url 'login' %}">Login Here</a></span>     
+    <div class="term">By continuing, you accept our <a href="">Terms & conditions.</a></div>
+    <input type="submit" class="btn" value="Register">
+</form>
+
+{% endblock %}
+

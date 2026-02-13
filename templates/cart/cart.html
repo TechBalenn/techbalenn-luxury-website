@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="keywords" content="e-commerce, online store, products, t-shirt store, shopping">
+    <meta name="author" content="Nikammo Crafting">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Experience excellence with our handpicked collection of premium Tshirt. Shop confidently, See Your Cart Here.">
+    <title>Nikammo.com | Shopping Bag</title>
+    <link rel='icon' href='/static/assets/favicon.ico' type='image/x-icon'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />       
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>      
+    
+</head>
+<body>
+    <div id="page" class="page-cart">
+        {% include 'base/header.html' %}
+        <main>
+            <div class="section">
+                <div class="container">
+                    <div class="wrap">
+                        {% if cart %}
+                        <div class="content">
+                            <div class="cart-table">
+                                <div class="product-list has-bg">
+                                    <div class="table-title">
+                                        <ul>
+                                            <li class="dotgrid">
+                                                <div class="grouping wrapper">
+                                                    <span></span>
+                                                    <span>Product</span>
+                                                </div>
+                                                <div class="grouping wrapper">
+                                                    <span>Price</span>
+                                                    <span>Qty</span>
+                                                    <span></span>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="table-content">
+                                        <ul>
+                                            
+                                            {% for item in cart %}
+                                            <li class="dotgrid product_dat">
+                                                <div class="grouping wrapper">
+                                                    
+                                                    <div class="thumbnail ob-cover">
+                                                        <a href="{% url 'get_products' item.product.slug %}">
+                                                            <img src="/media/{{item.product.product_images.first.image}}" alt="">
+                                                        </a>
+                                                    </div>
+                                                    <div class="variats">
+                                                        <h4 class="dot-title"><a href="">{{item.product}}</a></h4>
+                                                        <div class="color grey-color">
+                                                            <span>Color:</span>
+                                                            <span>{{item.product.colour.color_name}}</span>
+                                                        </div>
+                                                        <div class="size grey-color">
+                                                            <span>Size:</span>
+                                                            <span>{{item.size_name}}</span>
+                                                        </div>
+                                                        
+                                                    </div>
+                                                </div>
+                                                <div class="grouping wrapper">
+                                                    <div class="quantity">
+                                                        <div class="control">
+                                                            ₹ {{item.price}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="quantity">
+                                                        <div class="control">
+                                                            <a class="minus-cart" pid="{{item.uid}}">-</a>
+                                                            <span id="Quantity">{{item.product_qty}}</span>
+                                                            <a class="plus-cart" pid="{{item.uid}}">+</a>
+                                                        </div>
+                                                    </div>
+                                                    <a class="item-remove remove-cart" pid="{{item.uid}}">
+                                                        <i class="ri-close-line"></i>
+                                                    </a>
+                                                </div>
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cart-total">
+                                <div class="product-list has-bg">
+                                    <div class="table-content">
+                                        <div class="grouping">
+                                            <div class="add-note">                              
+                                                <textarea rows="3" placeholder="Additional note +"></textarea>
+                                            </div>                                            
+                                            <div class="sub-total">
+                                                <div class="sub-pricing">
+                                                    <span>Subtotal</span>
+                                                    <span class="sub-total-price" id='amount'>₹{{amount}}</span>
+                                                </div>
+                                                <div class="sub-terms">
+                                                    <input type="hidden" class="checker" id="terms">
+                                                    <label for="terms ">I agree to <a href="" class="grey-link">Terms & conditions</a></label>
+                                                </div>
+                                                <div class="button">
+                                                    <a href="{% url 'checkout' %}" class="secondary-btn">Checkout</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div>
+                        <img  src="{% static 'assets/empty.jpeg' %}" alt="" srcset="">
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+
+        </main>
+        {% include 'base/footer.html' %}
+    </div>
+    <div class="overlay" data-overlay></div>
+
+    <!-- Mobile Menu Start -->
+    {% include 'base/sidemenu.html' %}
+    <!-- Mobile Menu End --> 
+
+    <!-- Custom Javascript link start -->
+    <script src="{% static 'js/single.js' %}"></script>  
+    <script src="{% static 'js/cart.js' %}"></script>  
+    <!--end-->
+
+    
+    
+</body>
+</html>
